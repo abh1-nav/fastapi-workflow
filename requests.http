@@ -1,0 +1,36 @@
+### create graph (example)
+POST http://127.0.0.1:8000/graph/create
+Content-Type: application/json
+
+{
+  "nodes": {
+    "extract": "extract_functions",
+    "check": "check_complexity",
+    "detect": "detect_issues",
+    "suggest": "suggest_improvements"
+  },
+  "edges": {
+    "extract": "check",
+    "check": "detect",
+    "detect": "suggest",
+    "suggest": null
+  },
+  "start_node": "extract"
+}
+
+### run graph (sync)
+POST http://127.0.0.1:8000/graph/run
+Content-Type: application/json
+
+{
+  "graph_id": "<PASTE_GRAPH_ID_FROM_CREATE>",
+  "initial_state": {
+    "code": "def foo():\\n    pass\\n\\n# TODO: implement bar",
+    "complexity_threshold": 2,
+    "quality_threshold": 80
+  },
+  "async_run": false
+}
+
+### get state
+GET http://127.0.0.1:8000/graph/state/<PASTE_RUN_ID>
